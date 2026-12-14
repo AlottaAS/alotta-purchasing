@@ -234,7 +234,13 @@ async function afterLogin(session){
   const email = String(session.user.email || '').toLowerCase();
   const { data: members, error } = await sb.from('members').select('email,name');
   const list = (members || []).map(m => ({ email: String(m.email).toLowerCase(), name: m.name }));
-  if(error || !list.some(m => m.email === email)){
+  if(error){
+    busy = false;
+    await sb.auth.signOut();
+    showEmailStep({ text: `Signed in, but the app could not read the members list (${error.message}). Run the latest supabase-setup.sql in the Supabase SQL Editor and try again.`, kind: 'bad' });
+    return;
+  }
+  if(!list.some(m => m.email === email)){
     busy = false;
     await sb.auth.signOut();
     showEmailStep({ text: `${email} is not on the list of people with access. Ask Stephan to add you.`, kind: 'bad' });
