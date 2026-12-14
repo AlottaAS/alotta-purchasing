@@ -35,37 +35,58 @@ let pendingEmail = '';
 
 function showEmailStep(note){
   screen(`<h1>Sign in</h1>
-    <p>Enter your Alotta e-mail address. We send you a one-time code.</p>
-    <form id="emailForm" novalidate>
-      <label class="f"><span>E-mail</span><input id="authEmail" type="email" autocomplete="email" required value="${esc(pendingEmail)}" placeholder="name@alotta.com"></label>
-      <button class="btn primary" type="submit" id="authSend">Send code</button>
+    <p>Sign in with your Alotta e-mail and password.</p>
+    <form id="pwForm" novalidate>
+      <label class="f"><span>E-mail</span><input id="authEmail" type="email" autocomplete="username" required value="${esc(pendingEmail)}" placeholder="name@alotta.com"></label>
+      <label class="f"><span>Password</span><input id="authPw" type="password" autocomplete="current-password"></label>
+      <button class="btn primary" type="submit" id="authPwBtn">Sign in</button>
+      <button class="btn ghost" type="button" id="authLink">No password? E-mail me a sign-in link</button>
     </form>
     <p id="authMsg" class="auth-msg"></p>`);
   if(note) msg(note.text, note.kind);
-  const f = $('#emailForm');
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
+  const getEmail = () => {
     const email = $('#authEmail').value.trim().toLowerCase();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg('Enter a valid e-mail address.', 'bad'); return; }
-    $('#authSend').disabled = true; msg('Sending…');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg('Enter a valid e-mail address.', 'bad'); return null; }
+    return email;
+  };
+  $('#pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = getEmail(); if(!email) return;
+    const password = $('#authPw').value;
+    if(!password){ msg('Enter your password, or use the sign-in link below.', 'bad'); return; }
+    $('#authPwBtn').disabled = true; msg('Signing in…');
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if(error){
+      $('#authPwBtn').disabled = false;
+      msg(/invalid/i.test(error.message || '') ? 'Wrong e-mail or password.' : 'Could not sign in: ' + error.message, 'bad');
+      return;
+    }
+    pendingEmail = email;
+    afterLogin(data.session);
+  });
+  $('#authLink').addEventListener('click', async () => {
+    const email = getEmail(); if(!email) return;
+    $('#authLink').disabled = true; msg('Sending…');
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
     if(error){
-      $('#authSend').disabled = false;
+      $('#authLink').disabled = false;
       const t = String(error.message || '');
       if(/signup|not allowed|not found|disabled/i.test(t)) msg('This e-mail address does not have access. Ask Stephan to add you.', 'bad');
-      else if(/rate|seconds|many/i.test(t)) msg('Too many codes requested. Wait a minute and try again.', 'bad');
-      else msg('Could not send the code: ' + t, 'bad');
+      else if(/email rate limit/i.test(t)) msg('The free e-mail service sends at most 2 sign-in e-mails per hour for the whole app, and that limit is reached. Sign in with your password, or try again in an hour.', 'bad');
+      else if(/seconds|rate|many/i.test(t)) msg('A sign-in e-mail was just sent. Wait a minute before asking for another.', 'bad');
+      else msg('Could not send the e-mail: ' + t, 'bad');
       return;
     }
     pendingEmail = email;
     showCodeStep();
   });
-  $('#authEmail').focus();
+  $(pendingEmail ? '#authPw' : '#authEmail').focus();
 }
 
 function showCodeStep(){
   screen(`<h1>Check your e-mail</h1>
-    <p>We sent a code to <b>${esc(pendingEmail)}</b>. Enter it below, or click the link in the e-mail.</p>
+    <p>We sent a sign-in link to <b>${esc(pendingEmail)}</b>. Open the e-mail on this device and click the link; the app opens signed in, and you can close this tab.</p>
+    <p class="small">If the e-mail shows a 6-digit code instead, enter it here:</p>
     <form id="codeForm" novalidate>
       <label class="f"><span>Code</span><input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"></label>
       <button class="btn primary" type="submit" id="authVerify">Sign in</button>
@@ -76,10 +97,10 @@ function showCodeStep(){
   $('#codeForm').addEventListener('submit', async e => {
     e.preventDefault();
     const token = $('#authCode').value.replace(/\s/g, '');
-    if(!token){ msg('Enter the code from the e-mail.', 'bad'); return; }
+    if(!token){ msg('Enter the code, or click the link in the e-mail.', 'bad'); return; }
     $('#authVerify').disabled = true; msg('Checking…');
     const { data, error } = await sb.auth.verifyOtp({ email: pendingEmail, token, type: 'email' });
-    if(error){ $('#authVerify').disabled = false; msg('That code did not work. Check it, or request a new one.', 'bad'); return; }
+    if(error){ $('#authVerify').disabled = false; msg('That code did not work. Click the link in the e-mail, or request a new one.', 'bad'); return; }
     afterLogin(data.session);
   });
   $('#authCode').focus();
@@ -256,7 +277,9 @@ async function afterLogin(session){
       return { status: 'saved' };
     }
   };
-  window.APP_ACCOUNT = { email, name: me.name, members: list, signOut: async () => { await sb.auth.signOut(); location.reload(); } };
+  window.APP_ACCOUNT = { email, name: me.name, members: list,
+    signOut: async () => { await sb.auth.signOut(); location.reload(); },
+    changePassword: async pw => { const { error } = await sb.auth.updateUser({ password: pw }); if(error) throw new Error(error.message); } };
   window.claude = { use: async n => ({ db, user, downloads })[n] ?? null };
   if(location.hash && /access_token|error/.test(location.hash)) history.replaceState(null, '', location.pathname);
   hideScreen();
@@ -267,7 +290,7 @@ async function start(){
   sb.auth.onAuthStateChange((event, session) => { if(session && !started && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) setTimeout(() => afterLogin(session), 0); });
   const { data } = await sb.auth.getSession();
   if(data && data.session) afterLogin(data.session);
-  else if(/error_description/.test(location.hash)) showEmailStep({ text: 'The sign-in link has expired or was already used. Request a new code.', kind: 'bad' });
+  else if(/error_description/.test(location.hash)) showEmailStep({ text: 'That sign-in link has expired or was already used. Request a new one.', kind: 'bad' });
   else showEmailStep();
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

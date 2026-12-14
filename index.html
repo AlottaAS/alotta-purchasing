@@ -709,6 +709,7 @@ function viewSettings(){
   const acct = window.APP_ACCOUNT;
   h += `<div class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:12px"><h2>Account and backup</h2></div>
     <div class="acct" style="margin-bottom:14px"><span>Signed in as <b>${esc(acct?acct.name:'')}</b> <span class="muted">(${esc(acct?acct.email:'')})</span></span><button class="btn sm" id="signOut">Sign out</button></div>
+    <div class="acct" style="margin-bottom:14px"><label class="f" style="flex:1 1 220px;max-width:320px"><span>New password (at least 10 characters)</span><input type="password" id="newPw" autocomplete="new-password"></label><button class="btn sm" id="setPw" style="align-self:flex-end">Set password</button></div>
     <p class="muted small" style="margin:0 0 10px">People with access: ${esc(acct?acct.members.map(m=>m.name).join(', '):'')}. To add or remove someone, change the <i>members</i> table and the users list in Supabase (see the setup guide).</p>
     <div class="actions"><button class="btn" id="backupBtn">Download backup</button><button class="btn" id="restoreBtn">Restore from backup…</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
     <p class="muted small" style="margin:10px 0 0">A full backup is also saved automatically every night to the private GitHub repository <i>alotta-purchasing-backup</i>.</p></div>`;
@@ -758,6 +759,12 @@ function afterRender(){
   on('#importProd','click', () => $('#importProdFile').click());
   on('#importProdFile','change', e => { const f = e.target.files[0]; e.target.value=''; if(f) importProducts(f); });
   on('#signOut','click', () => window.APP_ACCOUNT && window.APP_ACCOUNT.signOut());
+  on('#setPw','click', async () => {
+    const pw = $('#newPw').value;
+    if(pw.length < 10){ toast('Use at least 10 characters.'); return; }
+    try{ await window.APP_ACCOUNT.changePassword(pw); $('#newPw').value=''; toast('Password saved. Use it next time you sign in.'); }
+    catch(e){ toast('Could not save the password: ' + e.message); }
+  });
   on('#backupBtn','click', downloadBackup);
   on('#restoreBtn','click', () => $('#restoreFile').click());
   on('#restoreFile','change', e => { const f = e.target.files[0]; e.target.value=''; if(f) restoreBackup(f); });
