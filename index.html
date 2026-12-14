@@ -1,0 +1,1012 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003033">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Alotta Purchasing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: pine header band with tabs, then one working column — registers as dense tables, records as a two-column sheet (form + document preview). */
+:root{
+  --pine:#003033; --pine-l:#427069; --off:#FDFBFA; --sky:#82D7FF; --leaf:#76D47A; --coral:#F8B8A4; --citrus:#FCFC75; --g1:#F4F0ED; --g2:#E5DDD6; --taupe:#BCAFA0;
+  --bg:#FDFBFA; --surface:#FFFFFF; --surface2:#F4F0ED; --line:#E5DDD6; --line2:#d5cbc1; --fg:#003033; --muted:#4f6866;
+  --accent:#003033; --accent-fg:#FDFBFA; --link:#0f5f63; --focus:#427069;
+  --header:#003033; --header-fg:#FDFBFA; --header-muted:#9fc0bd;
+  --ok-bg:#dcf2dd; --ok-fg:#1c5521; --warn-bg:#f8f3bd; --warn-fg:#575000; --bad-bg:#fbe0d6; --bad-fg:#8a2b10; --info-bg:#d9f1fd; --info-fg:#0a4865; --nt-bg:#F4F0ED; --nt-fg:#4f6866;
+  --paper:#FFFFFF; --ink:#003033; --ink-muted:#557270; --paper-line:#E5DDD6; --paper-band:#F4F0ED;
+  --f-display:"Allerta Stencil","Arial Narrow",Arial,sans-serif;
+  --f-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#061b1c; --surface:#0b2729; --surface2:#103234; --line:#1d4547; --line2:#2a5759; --fg:#E9F1EF; --muted:#9db5b2;
+  --accent:#82D7FF; --accent-fg:#002426; --link:#82D7FF; --focus:#82D7FF;
+  --header:#002224; --header-fg:#FDFBFA; --header-muted:#86aaa7;
+  --ok-bg:#183a1d; --ok-fg:#a6e6a8; --warn-bg:#36350f; --warn-fg:#f1ee8a; --bad-bg:#43231a; --bad-fg:#f8b8a4; --info-bg:#0f3646; --info-fg:#a6e1ff; --nt-bg:#14393b; --nt-fg:#b5cbc8;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#061b1c; --surface:#0b2729; --surface2:#103234; --line:#1d4547; --line2:#2a5759; --fg:#E9F1EF; --muted:#9db5b2;
+  --accent:#82D7FF; --accent-fg:#002426; --link:#82D7FF; --focus:#82D7FF;
+  --header:#002224; --header-fg:#FDFBFA; --header-muted:#86aaa7;
+  --ok-bg:#183a1d; --ok-fg:#a6e6a8; --warn-bg:#36350f; --warn-fg:#f1ee8a; --bad-bg:#43231a; --bad-fg:#f8b8a4; --info-bg:#0f3646; --info-fg:#a6e1ff; --nt-bg:#14393b; --nt-fg:#b5cbc8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;letter-spacing:-0.005em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--header)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--header);color:var(--header-fg)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px 0}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
+.brand svg{height:22px;width:auto;display:block;align-self:center}
+.brand .app{font-family:var(--f-display);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--header-muted)}
+.entsw{display:flex;gap:2px;background:rgba(255,255,255,.08);padding:3px;border-radius:999px}
+.entsw button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--header-muted)}
+.entsw button[aria-pressed="true"]{background:var(--off);color:var(--pine)}
+.entsw button:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+nav.tabs{flex-basis:100%;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{all:unset;cursor:pointer;padding:10px 14px 11px;font-weight:600;font-size:14px;color:var(--header-muted);border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button[aria-current="page"]{color:var(--header-fg);border-bottom-color:var(--leaf)}
+nav.tabs button:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+nav.tabs .count{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--citrus);color:var(--pine);font-size:11px;line-height:18px;text-align:center}
+main.wrap{padding-block:22px 64px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:400;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
+h2{font-size:16px;font-weight:700}
+h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:16px}
+.pagehead .sub{color:var(--muted);font-size:13px;flex-basis:100%;margin-top:-6px}
+.pagehead .grow{margin-right:auto}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--fg);font:600 13.5px/1 var(--f-body);padding:9px 14px;border-radius:var(--r);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.danger{color:var(--bad-fg);border-color:var(--bad-fg);background:transparent}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.rowlink:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible{outline:2px solid var(--focus)}
+.chip b{font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+.search{flex:1 1 220px;max-width:340px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:8px 10px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:64px}
+input[readonly]{background:var(--surface2)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+label.f.req>span::after{content:" *";color:var(--bad-fg)}
+.grid{display:grid;gap:12px 14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.spanall{grid-column:1/-1}
+@media (max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.span3{grid-column:1/-1}}
+@media (max-width:460px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.span2,.span3{grid-column:auto}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.panel+.panel{margin-top:14px}
+.panel>h3{margin-bottom:12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table.reg{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+table.reg th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface2);white-space:nowrap}
+table.reg td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.reg tr:last-child td{border-bottom:0}
+table.reg tbody tr{cursor:pointer}
+table.reg tbody tr:hover td{background:var(--surface2)}
+.num{text-align:right!important;white-space:nowrap}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+table.reg td.mono{white-space:nowrap}
+.pono{font-weight:700;white-space:nowrap}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--nt-bg);color:var(--nt-fg)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-bg);color:var(--ok-fg)}.p-warn{background:var(--warn-bg);color:var(--warn-fg)}.p-bad{background:var(--bad-bg);color:var(--bad-fg)}.p-info{background:var(--info-bg);color:var(--info-fg)}.p-solid{background:var(--fg);color:var(--bg)}
+.p-strike{text-decoration:line-through}
+.bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;min-width:60px;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--pine-l)}
+.bar i.over{background:var(--bad-fg)}
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty h2{color:var(--fg);margin-bottom:6px}
+.empty p{max-width:52ch;margin:0 auto 16px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1100px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.lines{width:100%;border-collapse:collapse;min-width:640px}
+.lines th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:0 6px 6px;font-weight:700}
+.lines td{padding:3px 4px;vertical-align:top}
+.lines input{padding:6px 7px}
+.lines .amt{padding:9px 6px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals{display:grid;grid-template-columns:auto auto;justify-content:end;gap:4px 24px;margin-top:10px;font-variant-numeric:tabular-nums}
+.totals .t{font-weight:700;font-size:15px;border-top:1px solid var(--line2);padding-top:6px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:13.5px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13.5px}
+.banner.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.banner.bad{background:var(--bad-bg);color:var(--bad-fg)}
+.banner.info{background:var(--info-bg);color:var(--info-fg)}
+.banner.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px}
+.hist .when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist .note{grid-column:2;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--pine-l)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-variant-numeric:tabular-nums;font-size:13.5px}
+.match .r{text-align:right}
+.match .sep{grid-column:1/-1;border-top:1px solid var(--line);margin:2px 0}
+.back{all:unset;cursor:pointer;color:var(--link);font-weight:600;font-size:13px;margin-bottom:8px;display:inline-block}
+.back:focus-visible{outline:2px solid var(--focus)}
+a{color:var(--link)}
+.picker{position:relative}
+.picker .menu{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:240px;overflow:auto}
+.picker .menu button{all:unset;display:flex;gap:8px;align-items:center;width:100%;box-sizing:border-box;padding:8px 10px;cursor:pointer}
+.picker .menu button:hover,.picker .menu button:focus-visible{background:var(--surface2)}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.person{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 3px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;font-weight:600}
+.person img{width:20px;height:20px;border-radius:50%}
+.person button{all:unset;cursor:pointer;padding:0 6px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(0,20,22,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dialog{background:var(--surface);color:var(--fg);border-radius:10px;max-width:440px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:grid;gap:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;z-index:60;max-width:calc(100% - 32px)}
+.attach{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.docwrap{overflow-x:auto;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:16px}
+.docwrap .scale{width:794px;margin:0 auto}
+.docwrap{overflow:hidden}
+/* ---------- PO document (fixed paper look, both themes) ---------- */
+.podoc{width:794px;min-height:1123px;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:11.5px;line-height:1.4;padding:56px 56px 40px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.podoc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.podoc .hd svg{height:30px;width:auto}
+.podoc .ttl{text-align:right}
+.podoc .ttl .k{font-family:var(--f-display);font-size:28px;letter-spacing:.03em;line-height:1.05;text-transform:uppercase}
+.podoc .ttl .n{font-size:15px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.podoc .ttl .d{color:var(--ink-muted);margin-top:2px}
+.podoc .parties{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:36px}
+.podoc .party{min-width:0;overflow-wrap:anywhere}
+.podoc .lbl{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:4px}
+.podoc .party b{font-size:12.5px}
+.podoc .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 16px;margin-top:24px;padding:12px 14px;background:var(--paper-band);border-radius:4px}
+.podoc .meta .v{font-weight:600;overflow-wrap:anywhere}
+.podoc table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+.podoc th{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--ink)}
+.podoc td{padding:7px 6px;border-bottom:1px solid var(--paper-line);vertical-align:top}
+.podoc tr{page-break-inside:avoid;break-inside:avoid}
+.podoc .r{text-align:right;white-space:nowrap}
+.podoc .tot{display:grid;grid-template-columns:auto 120px;justify-content:end;gap:4px 16px;margin-top:12px;font-variant-numeric:tabular-nums}
+.podoc .tot .g{font-weight:700;font-size:13px;border-top:1.5px solid var(--ink);padding-top:6px}
+.podoc .inv{margin-top:24px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;break-inside:avoid}
+.podoc .terms{margin-top:16px;color:var(--ink-muted);white-space:pre-wrap;break-inside:avoid}
+.podoc .notes{margin-top:16px;white-space:pre-wrap;break-inside:avoid}
+.podoc .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;break-inside:avoid}
+.podoc .sign .line{border-top:1px solid var(--ink);padding-top:4px;margin-top:34px;color:var(--ink-muted)}
+.podoc .ft{margin-top:auto;padding-top:24px;border-top:1px solid var(--paper-line);color:var(--ink-muted);font-size:9.5px;display:flex;justify-content:space-between;gap:16px}
+.podoc .wm{position:absolute;top:420px;left:0;right:0;text-align:center;font-family:var(--f-display);font-size:120px;color:rgba(0,48,51,.07);transform:rotate(-24deg);pointer-events:none;letter-spacing:.1em}
+/* ---------- sign-in screen ---------- */
+#auth{position:fixed;inset:0;z-index:100;background:var(--header);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));overflow:auto}
+#auth .auth-card{background:var(--surface);color:var(--fg);border-radius:12px;max-width:400px;width:100%;padding:28px;display:grid;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#auth .auth-logo svg{height:28px;width:auto;display:block}
+#auth .auth-body{display:grid;gap:12px}
+#auth .auth-body form{display:grid;gap:12px}
+#auth h1{font-size:22px}
+#auth p{margin:0;color:var(--muted)}
+#auth code{background:var(--surface2);padding:1px 5px;border-radius:4px}
+#auth .auth-msg{min-height:1.2em;font-size:13px}
+#auth .auth-msg.bad{color:var(--bad-fg)}
+.acct{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span id="logoTop"></span><span class="app">Purchasing</span></div>
+    <div class="entsw" role="group" aria-label="Company" id="entsw"></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="layer"></div>
+<div id="auth" hidden><div class="auth-card"><div class="auth-logo" id="authLogo"></div><div class="auth-body"><p>Loading…</p></div></div></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="backend.js"></script>
+
+<script>
+(() => {
+'use strict';
+const LOGO_D = "M 494.50 325.95 C 453.16 321.91 419.40 296.91 403.83 258.77 C 402.20 254.77 399.66 246.78 398.20 241.00 C 395.75 231.32 395.54 228.90 395.54 210.00 C 395.54 190.99 395.74 188.71 398.26 178.69 C 405.77 148.93 420.50 127.29 443.59 112.14 C 456.71 103.52 476.01 96.85 492.17 95.35 L 499.03 94.71 L 498.77 124.42 L 498.50 154.14 L 493.30 155.90 C 475.62 161.88 465.63 179.16 464.33 206.00 C 462.34 246.85 483.27 272.57 513.95 267.01 C 527.06 264.63 536.18 257.54 542.36 244.91 C 547.19 235.04 549.00 225.62 549.00 210.38 C 549.00 179.31 538.45 161.28 516.25 154.45 C 515.29 154.15 515.00 147.28 515.00 124.53 L 515.00 95.00 L 518.37 95.00 C 523.94 95.00 538.00 97.76 546.51 100.52 C 583.44 112.50 607.14 139.54 616.16 180.00 C 618.20 189.15 618.49 193.07 618.45 210.50 C 618.39 232.88 617.09 240.87 610.77 257.71 C 596.07 296.85 562.23 321.81 518.20 325.98 C 506.54 327.09 506.20 327.09 494.50 325.95 Z M 116.50 325.41 C 90.32 321.76 72.25 313.12 55.76 296.35 C 46.13 286.57 41.54 280.05 35.44 267.52 C 26.72 249.59 23.01 232.57 23.01 210.50 C 23.01 176.55 33.29 148.57 53.74 126.89 C 66.31 113.57 80.66 104.78 98.53 99.44 C 110.55 95.86 131.01 94.91 142.29 97.42 C 154.44 100.12 164.97 105.82 173.39 114.25 C 177.37 118.24 181.37 122.62 182.26 124.00 C 183.82 126.38 183.90 125.86 183.95 113.25 L 184.00 100.00 L 218.50 100.00 L 253.00 100.00 L 253.00 210.50 L 253.00 321.00 L 219.16 321.00 L 185.32 321.00 L 184.66 299.25 C 184.30 287.29 184.00 259.36 184.00 237.20 C 184.00 203.86 183.72 195.65 182.39 189.70 C 178.98 174.38 171.21 163.33 160.22 158.18 C 155.14 155.80 153.33 155.50 144.00 155.53 C 134.62 155.55 132.90 155.85 127.87 158.29 C 117.39 163.39 109.85 173.83 105.81 188.85 C 102.88 199.71 102.91 221.22 105.87 232.31 C 110.10 248.19 119.07 259.62 130.75 264.02 C 139.08 267.16 153.25 266.53 160.68 262.71 C 163.53 261.24 166.14 259.58 166.49 259.02 C 168.56 255.67 169.00 260.05 169.00 283.91 L 169.00 309.82 L 165.85 312.47 C 161.27 316.32 152.21 320.66 143.94 322.95 C 136.82 324.92 122.34 326.22 116.50 325.41 Z M 1108.87 325.02 C 1075.98 320.89 1046.48 299.71 1031.08 269.17 C 1026.22 259.52 1021.33 243.72 1019.44 231.50 C 1017.27 217.44 1017.94 193.69 1020.86 181.00 C 1030.38 139.72 1056.43 110.53 1093.71 99.38 C 1106.45 95.57 1127.10 94.87 1138.87 97.85 C 1151.70 101.09 1159.38 105.34 1168.07 113.97 C 1172.23 118.11 1176.37 122.62 1177.27 124.00 C 1178.82 126.38 1178.90 125.86 1178.95 113.25 L 1179.00 100.00 L 1213.50 100.00 L 1248.01 100.00 L 1247.75 210.25 L 1247.50 320.50 L 1213.82 320.76 L 1180.13 321.03 L 1179.76 258.26 C 1179.40 197.90 1179.31 195.21 1177.26 187.85 C 1173.13 173.00 1167.14 164.52 1156.83 158.93 C 1150.71 155.61 1150.13 155.50 1139.50 155.50 C 1129.32 155.50 1128.07 155.72 1122.72 158.43 C 1106.91 166.43 1098.86 184.00 1098.86 210.50 C 1098.86 217.47 1099.51 225.60 1100.41 229.91 C 1103.61 245.24 1111.90 257.35 1122.88 262.74 C 1127.98 265.25 1129.51 265.50 1139.50 265.50 C 1150.33 265.50 1150.61 265.44 1157.25 261.77 L 1164.00 258.04 L 1164.00 283.98 C 1164.00 313.85 1164.87 311.20 1153.11 317.37 C 1140.47 324.01 1123.80 326.90 1108.87 325.02 Z M 337.91 319.98 C 309.90 316.66 293.72 303.61 285.83 277.98 L 283.53 270.50 L 283.24 142.25 L 282.95 14.00 L 317.47 14.00 L 352.00 14.00 L 352.00 138.00 L 352.00 262.00 L 367.52 262.00 L 383.03 262.00 L 382.77 291.25 L 382.50 320.50 L 363.50 320.63 C 353.05 320.70 341.53 320.41 337.91 319.98 Z M 734.47 319.55 C 717.85 316.97 705.28 311.08 696.20 301.63 C 683.69 288.60 678.52 270.93 679.20 243.50 L 679.50 231.50 L 713.75 231.24 L 748.00 230.97 L 748.00 245.49 L 748.00 260.00 L 776.00 260.00 L 804.00 260.00 L 804.00 290.50 L 804.00 321.00 L 773.25 320.90 C 754.13 320.84 739.46 320.33 734.47 319.55 Z M 934.00 319.49 C 917.56 316.91 904.61 310.61 895.45 300.75 C 884.40 288.86 879.95 274.01 879.68 248.10 L 879.50 231.50 L 914.00 231.50 L 948.50 231.50 L 948.78 245.75 L 949.05 260.00 L 977.04 260.00 L 1005.03 260.00 L 1004.76 290.25 L 1004.50 320.50 L 973.50 320.66 C 951.84 320.77 939.94 320.42 934.00 319.49 Z M 679.00 186.50 L 679.00 158.00 L 650.50 158.00 L 622.00 158.00 L 622.00 129.00 L 622.00 100.00 L 650.50 100.00 L 679.00 100.00 L 679.00 71.00 L 679.00 42.00 L 714.00 42.00 L 749.00 42.00 L 749.00 71.00 L 749.00 100.00 L 776.50 100.00 L 804.00 100.00 L 804.00 129.00 L 804.00 158.00 L 776.50 158.00 L 749.00 158.00 L 749.00 186.50 L 749.00 215.00 L 714.00 215.00 L 679.00 215.00 L 679.00 186.50 Z M 879.00 186.50 L 879.00 158.00 L 850.50 158.00 L 822.00 158.00 L 822.00 129.00 L 822.00 100.00 L 850.50 100.00 L 879.00 100.00 L 879.00 71.00 L 879.00 42.00 L 914.00 42.00 L 949.00 42.00 L 949.00 71.00 L 949.00 100.00 L 976.50 100.00 L 1004.00 100.00 L 1004.00 129.00 L 1004.00 158.00 L 976.50 158.00 L 949.00 158.00 L 949.00 186.50 L 949.00 215.00 L 914.00 215.00 L 879.00 215.00 L 879.00 186.50 Z";
+const logo = (fill) => `<svg viewBox="20 10 1232 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="alotta"><path fill="${fill}" d="${LOGO_D}"/></svg>`;
+
+/* ---------------- constants ---------------- */
+const CURRENCIES = ['CLP','USD','EUR','NOK','CNY','UF'];
+const DEC = c => (c === 'CLP' ? 0 : 2);
+const UNITS = ['pcs','set','m','m²','kg','t','h','day','lot','kWp','kWh'];
+const INCOTERMS = ['','EXW','FCA','FOB','CFR','CIF','CPT','CIP','DAP','DPU','DDP'];
+const PO_STATUS = ['Draft','Issued','Closed','Cancelled'];
+const DELIVERY = ['Not delivered','Partly delivered','Delivered'];
+const PILL = {Draft:'',Issued:'p-info',Closed:'p-solid',Cancelled:'p-bad p-strike',
+  Received:'',['On hold']:'p-warn',Approved:'p-ok',Rejected:'p-bad',Registered:'p-info',Paid:'p-solid',
+  ['Not delivered']:'',['Partly delivered']:'p-warn',Delivered:'p-ok'};
+
+/* ---------------- state ---------------- */
+const S = {
+  tab:'pos', sel:null, ent:'ALL', poFilter:'Open', invFilter:'To check', q:'', iq:'',
+  entities:{}, suppliers:{}, pos:{}, catalog:null, pq:'', pg:'All', pOpen:null, loaded:{e:false,s:false,p:false,c:false},
+  form:null, editing:false, names:{}, pendingNames:new Set(), me:null, meId:null, owner:false,
+  dbState:'connecting'
+};
+let db=null, user=null, assets=null, downloads=null;
+const tabId = 't'+Math.random().toString(36).slice(2,10);
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowIso = () => new Date().toISOString();
+const today = () => new Date().toISOString().slice(0,10);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const n = v => { const x = parseFloat(String(v ?? '').replace(/\s/g,'').replace(',', '.')); return isFinite(x) ? x : 0; };
+const round = (v, c) => { const d = DEC(c); const f = Math.pow(10,d); return Math.round(v*f)/f; };
+function money(v, c, withCode=true){
+  const d = DEC(c);
+  const s = new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v||0);
+  return withCode ? `${s} ${c||''}`.trim() : s;
+}
+const fmtDate = s => s ? String(s).slice(0,10) : '';
+const fmtWhen = s => { if(!s) return ''; const d=new Date(s); return d.toISOString().slice(0,10)+' '+d.toTimeString().slice(0,5); };
+const pill = (s) => `<span class="pill ${PILL[s]||''}">${esc(s)}</span>`;
+function toast(msg){ $$('.toast').forEach(x=>x.remove()); const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+function lineTotals(lines, currency){
+  let net=0, tax=0;
+  (lines||[]).forEach(l => { const a = n(l.qty)*n(l.price); net += a; tax += a*n(l.tax)/100; });
+  net = round(net, currency); tax = round(tax, currency);
+  return {net, tax, total: round(net+tax, currency)};
+}
+function poNumber(e, yy, seq){ return `${e.prefix||e.code}-${yy}-${String(seq).padStart(Number(e.pad)||4,'0')}`; }
+function nextPreview(code){
+  const e = S.entities[code]; if(!e) return '—';
+  const yy = String(new Date().getFullYear()).slice(-2);
+  const seq = (e.yearlyReset && e.lastYear && e.lastYear !== yy) ? 1 : (Number(e.lastSeq)||0)+1;
+  return poNumber(e, yy, seq);
+}
+function entList(){ return Object.values(S.entities).sort((a,b)=>a.code.localeCompare(b.code)); }
+function inEnt(rec){ return S.ent==='ALL' || rec.entity===S.ent; }
+function name(id){ if(!id) return '—'; const p=S.names[id]; return (p && p.name) || 'Someone'; }
+function ensureNames(ids){
+  if(!user) return;
+  const want = [...new Set(ids.filter(Boolean))].filter(id => !S.names[id] && !S.pendingNames.has(id));
+  if(!want.length) return;
+  want.forEach(id => S.pendingNames.add(id));
+  user.profiles(want).then(ps => { Object.assign(S.names, ps); want.forEach(id=>S.pendingNames.delete(id)); softRender(); });
+}
+function histEntry(action, note){ return {at: nowIso(), by: S.meId || null, action, note: note||''}; }
+
+/* ---------------- dialogs ---------------- */
+function ask({title, body='', confirm='Confirm', danger=false, input=null, required=false}){
+  return new Promise(res => {
+    const L = $('#layer');
+    L.innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dialog">
+      <h2 id="dlgT">${esc(title)}</h2>${body?`<div class="muted">${body}</div>`:''}
+      ${input?`<label class="f ${required?'req':''}"><span>${esc(input)}</span><textarea id="dlgIn" rows="3"></textarea></label>`:''}
+      <div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="dlgNo">Cancel</button><button class="btn ${danger?'danger':'primary'}" id="dlgYes">${esc(confirm)}</button></div></div></div>`;
+    const done = v => { L.innerHTML=''; res(v); };
+    $('#dlgNo').onclick = () => done(null);
+    $('#dlgYes').onclick = () => { const v = input ? $('#dlgIn').value.trim() : true; if(input && required && !v){ $('#dlgIn').focus(); return; } done(input ? v : true); };
+    (input ? $('#dlgIn') : $('#dlgYes')).focus();
+    L.querySelector('.overlay').addEventListener('keydown', e => { if(e.key==='Escape') done(null); });
+  });
+}
+
+/* ---------------- navigation ---------------- */
+function go(tab, sel=null){
+  if(S.editing && S.form && S.form.dirty){
+    ask({title:'Leave without saving?', body:'Your changes to this form have not been saved.', confirm:'Leave', danger:true}).then(ok => { if(ok){ S.editing=false; S.form=null; go(tab, sel); }});
+    return;
+  }
+  S.tab=tab; S.sel=sel; S.editing=false; S.form=null; render(); window.scrollTo(0,0);
+}
+function renderChrome(){
+  $('#logoTop').innerHTML = logo('#FDFBFA');
+  const ents = entList();
+  $('#entsw').innerHTML = [['ALL','All'], ...ents.map(e=>[e.code, e.short||e.code])].map(([c,l]) =>
+    `<button data-ent="${esc(c)}" aria-pressed="${S.ent===c}" title="${esc(c==='ALL'?'All companies':(S.entities[c]?.legalName||c))}">${esc(l)}</button>`).join('');
+  const tabs = [['pos','Purchase orders'],['products','Products'],['suppliers','Suppliers'],['settings','Settings']];
+  const cur = ({po:'pos', supplier:'suppliers'})[S.tab] || S.tab;
+  $('#tabs').innerHTML = tabs.map(([k,l,c]) => `<button data-tab="${k}" ${cur===k?'aria-current="page"':''}>${l}${c?`<span class="count">${c}</span>`:''}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if(t){ go(t.dataset.tab); return; }
+  const en = e.target.closest('[data-ent]'); if(en){ S.ent = en.dataset.ent; if(!S.editing) render(); else renderChrome(); return; }
+});
+
+/* ---------------- render ---------------- */
+function softRender(){ renderChrome(); if(!S.editing) renderMain(); else refreshFormSide(); }
+function render(){ renderChrome(); renderMain(); }
+function renderMain(){
+  const M = $('#main');
+  let html = '';
+  if(S.dbState==='none') html += `<div class="banner warn">The database could not be reached. Check your internet connection and reload the page.</div>`;
+  switch(S.tab){
+    case 'pos': html += viewPoList(); break;
+    case 'po': html += viewPo(); break;
+    case 'suppliers': html += viewSuppliers(); break;
+    case 'products': html += viewProducts(); break;
+    case 'supplier': html += viewSupplierForm(); break;
+    case 'settings': html += viewSettings(); break;
+  }
+  M.innerHTML = html;
+  afterRender();
+}
+const loading = () => `<div class="empty"><p>Loading the register…</p></div>`;
+
+/* ---------- PO register ---------- */
+function viewPoList(){
+  const all = Object.values(S.pos).filter(inEnt);
+  const groups = {Open: p => p.status==='Draft'||p.status==='Issued', Draft: p=>p.status==='Draft', Issued:p=>p.status==='Issued', 'Awaiting invoice': p => (p.status==='Issued'||p.status==='Closed') && !p.invoiceReceived, Closed:p=>p.status==='Closed', Cancelled:p=>p.status==='Cancelled', All:()=>true};
+  const q = S.q.trim().toLowerCase();
+  let rows = all.filter(groups[S.poFilter]||groups.All);
+  if(q) rows = rows.filter(p => [p.poNumber, p.supplier?.name, S.suppliers[p.supplierId]?.name, p.project, p.reference, p.title].join(' ').toLowerCase().includes(q));
+  rows.sort((a,b) => (b.poNumber||'').localeCompare(a.poNumber||''));
+  const ids=[]; rows.forEach(p=>ids.push(p.createdBy)); ensureNames(ids);
+  const ents = entList();
+  const nexts = ents.filter(e => S.ent==='ALL' || e.code===S.ent).map(e => `${esc(e.short||e.code)} next: <b class="mono">${esc(nextPreview(e.code))}</b>`).join(' · ');
+  let h = `<div class="pagehead"><h1 class="grow">Purchase orders</h1>
+    <button class="btn" id="exportPos" ${rows.length?'':'disabled'}>Export CSV</button>
+    <button class="btn primary" id="newPo" ${S.dbState!=='ready'||!ents.length?'disabled':''}>New purchase order</button>
+    <div class="sub">${nexts || 'Set up a company under Settings to start numbering.'}</div></div>`;
+  h += `<div class="toolbar"><div class="chips">${Object.keys(groups).map(k => `<button class="chip" data-pf="${k}" aria-pressed="${S.poFilter===k}">${k}<b>${all.filter(groups[k]).length}</b></button>`).join('')}</div>
+    <input class="search" id="q" type="search" placeholder="Search PO, supplier, project" value="${esc(S.q)}" aria-label="Search purchase orders"></div>`;
+  if(!S.loaded.p) return h + loading();
+  if(!all.length) return h + `<div class="tablewrap"><div class="empty"><h2>No purchase orders yet</h2><p>Create the first PO. It takes the next number in the series for the company you choose, and the number is reserved as soon as you save the draft.</p><button class="btn primary" id="newPo2" ${S.dbState!=='ready'?'disabled':''}>New purchase order</button></div></div>`;
+  if(!rows.length) return h + `<div class="tablewrap"><div class="empty"><p>No purchase orders match this filter.</p></div></div>`;
+  h += `<div class="tablewrap"><table class="reg"><thead><tr><th>PO no.</th><th>Date</th><th>Supplier</th><th>Project / description</th><th class="num">Net amount</th><th>Delivery</th><th>Invoice</th><th>Status</th></tr></thead><tbody>`;
+  rows.forEach(p => {
+    const st = lineTotals(p.lines, p.currency); const sup = p.supplier?.name || S.suppliers[p.supplierId]?.name || '—';
+    h += `<tr class="rowlink" tabindex="0" data-open-po="${esc(p.poNumber)}">
+      <td class="pono mono">${esc(p.poNumber)}${p.rev?` <span class="muted small">rev ${p.rev}</span>`:''}</td>
+      <td class="mono">${esc(fmtDate(p.poDate))}</td><td>${esc(sup)}</td>
+      <td>${esc(p.project||'')}${p.title?`<div class="muted small">${esc(p.title)}</div>`:''}</td>
+      <td class="num mono">${money(st.net, p.currency)}</td>
+      <td>${p.status==='Draft'||p.status==='Cancelled'?'<span class="muted">—</span>':pill(p.delivery||'Not delivered')}</td>
+      <td>${invCell(p)}</td>
+      <td>${pill(p.status)}</td></tr>`;
+  });
+  return h + `</tbody></table></div>`;
+}
+
+/* ---------- PO record ---------- */
+function blankPo(entCode){
+  const e = S.entities[entCode] || {};
+  return {entity: entCode, poNumber:null, rev:0, status:'Draft', poDate: today(), supplierId:'', title:'', project:'', reference:'', buyerContact: (S.me && S.me.name) || '', buyerEmail:'',
+    deliveryAddress: e.deliveryAddress || '', requiredDate:'', incoterms:'', incotermsPlace:'', paymentTerms: e.paymentTerms || '30 days net', currency: e.currency || 'NOK',
+    lines:[{item:'', desc:'', qty:1, unit:'pcs', price:0, tax: e.taxRate ?? 0}], notes:'', delivery:'Not delivered', history:[]};
+}
+function viewPo(){
+  if(S.sel===null && !S.form){ S.form = {...blankPo(S.ent!=='ALL'?S.ent:(S.entities.AEC?'AEC':(entList()[0]?.code||''))), dirty:false}; S.editing=true; }
+  const rec = S.sel ? S.pos[S.sel] : null;
+  if(S.sel && !rec) return S.loaded.p ? `<button class="back" data-tab="pos">← Purchase orders</button><div class="empty"><p>This purchase order no longer exists.</p></div>` : loading();
+  const draftMode = !rec || rec.status==='Draft';
+  if(draftMode && !S.form){ S.form = JSON.parse(JSON.stringify(rec)); S.form.dirty=false; S.editing=true; }
+  const p = draftMode ? S.form : rec;
+  const e = S.entities[p.entity] || {};
+  let h = `<button class="back" data-tab="pos">← Purchase orders</button>`;
+  h += `<div class="pagehead"><div class="grow"><h1 class="mono">${esc(p.poNumber || 'New purchase order')}</h1></div>${p.poNumber?pill(p.status):''}${p.poNumber&&p.status!=='Draft'?pill(p.delivery||'Not delivered'):''}
+    <div class="sub">${esc(e.legalName||'')}${p.rev?` · Revision ${p.rev}`:''}${p.issuedAt?` · Issued ${esc(fmtDate(p.issuedAt))} by ${esc(name(p.issuedBy))}`:''}</div></div>`;
+  ensureNames([p.createdBy, p.issuedBy, ...(p.history||[]).map(x=>x.by)]);
+  h += `<div class="sheet"><div>`;
+  h += draftMode ? poForm(p) : poReadOnly(p);
+  h += `</div><div>`;
+  h += `<div class="panel" style="padding:12px"><div class="toolbar" style="margin:0 0 10px;justify-content:space-between"><h3 style="margin:0">PO document</h3><button class="btn sm" id="pdfBtn" ${p.poNumber?'':'disabled'}>Download PDF</button></div>
+    <div class="docwrap"><div class="scale" id="docScale">${poDocument(p)}</div></div></div>`;
+  h += `</div></div>`;
+  return h;
+}
+function supplierOptions(sel){
+  const list = Object.values(S.suppliers).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  return `<option value="">Choose supplier…</option>` + list.map(s => `<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.name)}${s.taxId?` (${esc(s.taxId)})`:''}</option>`).join('');
+}
+function opt(list, sel){ return list.map(v => `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(v||'—')}</option>`).join(''); }
+function poForm(p){
+  const isNew = !p.poNumber;
+  const t = lineTotals(p.lines, p.currency);
+  const e = S.entities[p.entity]||{};
+  let h = '';
+  if(isNew) h += `<div class="banner info">The PO number is reserved when you save the draft. Next number for ${esc(e.short||p.entity||'this company')}: <b class="mono">${esc(nextPreview(p.entity))}</b></div>`;
+  h += `<div class="panel" id="poForm"><h3>Order details</h3><div class="grid g4">
+    <label class="f req"><span>Company</span><select data-f="entity" ${isNew?'':'disabled'}>${entList().map(x=>`<option value="${esc(x.code)}" ${x.code===p.entity?'selected':''}>${esc(x.short||x.code)} – ${esc(x.legalName||'')}</option>`).join('')}</select></label>
+    <label class="f req"><span>PO date</span><input type="date" data-f="poDate" value="${esc(p.poDate)}"></label>
+    <label class="f req span2"><span>Supplier</span><select data-f="supplierId" id="supSel">${supplierOptions(p.supplierId)}<option value="__new">+ Add new supplier…</option></select></label>
+    <label class="f span2"><span>Short description</span><input data-f="title" value="${esc(p.title)}" placeholder="e.g. Mounting structure, phase 1"></label>
+    <label class="f"><span>Project</span><input data-f="project" value="${esc(p.project)}" placeholder="APS project code"></label>
+    <label class="f"><span>Supplier's quote ref.</span><input data-f="reference" value="${esc(p.reference)}"></label>
+    <label class="f"><span>Our contact</span><input data-f="buyerContact" value="${esc(p.buyerContact)}"></label>
+    <label class="f"><span>Contact e-mail</span><input type="email" data-f="buyerEmail" value="${esc(p.buyerEmail)}"></label>
+    <label class="f"><span>Currency</span><select data-f="currency">${opt(CURRENCIES, p.currency)}</select></label>
+    <label class="f"><span>Payment terms</span><input data-f="paymentTerms" value="${esc(p.paymentTerms)}"></label>
+    <label class="f"><span>Required delivery</span><input type="date" data-f="requiredDate" value="${esc(p.requiredDate)}"></label>
+    <label class="f"><span>Incoterms® 2020</span><select data-f="incoterms">${opt(INCOTERMS, p.incoterms)}</select></label>
+    <label class="f span2"><span>Named place (Incoterms)</span><input data-f="incotermsPlace" value="${esc(p.incotermsPlace)}" placeholder="e.g. Puerto Montt site"></label>
+    <label class="f spanall"><span>Delivery address</span><textarea data-f="deliveryAddress" rows="2">${esc(p.deliveryAddress)}</textarea></label>
+  </div></div>`;
+  h += `<div class="panel"><h3>Lines</h3><div style="overflow-x:auto"><table class="lines"><thead><tr><th style="width:14%">Item / part no.</th><th>Description</th><th style="width:9%">Qty</th><th style="width:10%">Unit</th><th style="width:13%">Unit price</th><th style="width:8%">Tax %</th><th style="width:14%;text-align:right">Amount</th><th></th></tr></thead><tbody>`;
+  p.lines.forEach((l,i) => {
+    h += `<tr><td><input data-l="${i}" data-k="item" list="prodlist" value="${esc(l.item)}" aria-label="Item ${i+1}" placeholder="Product #"></td>
+      <td><input data-l="${i}" data-k="desc" value="${esc(l.desc)}" aria-label="Description ${i+1}"></td>
+      <td><input data-l="${i}" data-k="qty" inputmode="decimal" value="${esc(l.qty)}" aria-label="Quantity ${i+1}"></td>
+      <td><input data-l="${i}" data-k="unit" list="units" value="${esc(l.unit)}" aria-label="Unit ${i+1}"></td>
+      <td><input data-l="${i}" data-k="price" inputmode="decimal" value="${esc(l.price)}" aria-label="Unit price ${i+1}"></td>
+      <td><input data-l="${i}" data-k="tax" inputmode="decimal" value="${esc(l.tax)}" aria-label="Tax ${i+1}"></td>
+      <td class="amt" data-amt="${i}">${money(n(l.qty)*n(l.price), p.currency, false)}</td>
+      <td><button class="btn ghost sm" data-rmline="${i}" aria-label="Remove line ${i+1}" ${p.lines.length<2?'disabled':''}>✕</button></td></tr>`;
+  });
+  h += `</tbody></table><datalist id="units">${UNITS.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>${prodDatalist()}</div>
+    <div class="toolbar" style="margin:8px 0 0;justify-content:space-between"><button class="btn sm" id="addLine">+ Add line</button>
+    <div class="totals" id="formTotals">${totalsHtml(t, p.currency, e)}</div></div></div>`;
+  h += `<div class="panel"><h3>Notes to supplier</h3><textarea data-f="notes" rows="3" placeholder="Printed on the PO">${esc(p.notes)}</textarea></div>`;
+  h += `<div class="panel"><div class="actions">
+    <button class="btn primary" id="savePo" ${S.dbState!=='ready'?'disabled':''}>${isNew?'Save draft and reserve number':'Save draft'}</button>
+    ${isNew?'':`<button class="btn" id="issuePo">Issue PO</button><button class="btn danger" id="cancelPo">Cancel PO</button>`}
+  </div><p class="muted small" style="margin:10px 0 0">Issuing locks the PO. After that, changes need a revision, which keeps the same number and adds “rev 1”, “rev 2” and so on.</p></div>`;
+  if(!isNew) h += historyPanel(p);
+  return h;
+}
+function totalsHtml(t, c, e){
+  return `<span class="muted">Net</span><span class="num">${money(t.net,c)}</span><span class="muted">${esc((e&&e.taxLabel)||'Tax')}</span><span class="num">${money(t.tax,c)}</span><span class="t">Total</span><span class="t num">${money(t.total,c)}</span>`;
+}
+function poReadOnly(p){
+  const t = lineTotals(p.lines, p.currency); const e = S.entities[p.entity]||{};
+  let h = `<div class="panel"><h3>Summary</h3><dl class="kv">
+    <dt>Supplier</dt><dd>${esc(p.supplier?.name||'—')}</dd>
+    ${p.title?`<dt>Description</dt><dd>${esc(p.title)}</dd>`:''}
+    <dt>Project</dt><dd>${esc(p.project||'—')}</dd>
+    <dt>Net amount</dt><dd class="mono">${money(t.net,p.currency)}</dd>
+    <dt>Required delivery</dt><dd>${esc(p.requiredDate||'—')}</dd>
+  </dl></div>`;
+  h += `<div class="panel"><h3>Actions</h3><div class="grid g2" style="margin-bottom:12px">
+    <label class="f"><span>Delivery status</span><select id="delSel" ${p.status!=='Issued'?'disabled':''}>${opt(DELIVERY, p.delivery||'Not delivered')}</select></label></div>
+    <div class="actions">
+    ${p.status==='Issued'?`<button class="btn" id="revisePo">Revise PO</button><button class="btn" id="closePo">Close PO</button><button class="btn danger" id="cancelPo">Cancel PO</button>`:''}
+    ${p.status==='Closed'?`<button class="btn" id="reopenPo">Reopen PO</button>`:''}
+    </div></div>`;
+  const canInv = (p.status==='Issued'||p.status==='Closed') && S.dbState==='ready';
+  h += `<div class="panel"><h3>Supplier invoice</h3><div class="grid g2" style="align-items:end">
+    <label class="f"><span>Invoice no.</span><input id="invNoIn" value="${esc(p.invoiceNo||'')}" placeholder="Supplier's invoice number" ${canInv?'':'disabled'}></label>
+    <label class="check" style="border:0;padding:8px 0"><input type="checkbox" id="invRecChk" ${p.invoiceReceived?'checked':''} ${canInv?'':'disabled'}><span><b>Invoice received</b>${p.invoiceReceived?`<br><span class="muted small">${esc(fmtWhen(p.invoiceReceivedAt))} by ${esc(name(p.invoiceReceivedBy))}</span>`:''}</span></label>
+  </div>${canInv?'':'<p class="muted small" style="margin:8px 0 0">Available once the PO is issued.</p>'}</div>`;
+  h += historyPanel(p);
+  return h;
+}
+function historyPanel(r){
+  const hs = [...(r.history||[])].reverse();
+  if(!hs.length) return '';
+  return `<div class="panel"><h3>History</h3><ul class="hist">${hs.map(x=>`<li><span class="when">${esc(fmtWhen(x.at))}</span><span><b>${esc(x.action)}</b> · ${esc(name(x.by))}</span>${x.note?`<span class="note">${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`;
+}
+function poDocument(p){
+  const e = S.entities[p.entity] || {};
+  const sup = (p.status==='Draft' ? S.suppliers[p.supplierId] : p.supplier) || p.supplier || {};
+  const t = lineTotals(p.lines, p.currency);
+  const lines = (p.lines||[]).filter(l => l.desc || l.item || n(l.price));
+  const nl = s => esc(s||'').replace(/\n/g,'<br>');
+  return `<div class="podoc" id="podoc">
+    ${p.status==='Draft'?'<div class="wm">DRAFT</div>':''}${p.status==='Cancelled'?'<div class="wm">CANCELLED</div>':''}
+    <div class="hd">${logo('#003033')}<div class="ttl"><div class="k">Purchase order</div><div class="n">${esc(p.poNumber||'— not yet numbered —')}${p.rev?` · Rev ${p.rev}`:''}</div><div class="d">Date ${esc(p.poDate||'')}</div></div></div>
+    <div class="parties">
+      <div class="party"><div class="lbl">Buyer</div><b>${esc(e.legalName||'')}</b><br>${e.orgNo?`${esc(e.orgNoLabel||'Org. no.')} ${esc(e.orgNo)}<br>`:''}${nl(e.address)}</div>
+      <div class="party"><div class="lbl">Supplier</div><b>${esc(sup.name||'—')}</b><br>${sup.taxId?`Tax ID ${esc(sup.taxId)}<br>`:''}${nl(sup.address)}${sup.contact?`<br>Attn: ${esc(sup.contact)}`:''}${sup.email?`<br>${esc(sup.email)}`:''}</div>
+      <div class="party"><div class="lbl">Deliver to</div>${nl(p.deliveryAddress||'—')}</div>
+    </div>
+    <div class="meta">
+      <div><div class="lbl">Project</div><div class="v">${esc(p.project||'—')}</div></div>
+      <div><div class="lbl">Your reference</div><div class="v">${esc(p.reference||'—')}</div></div>
+      <div><div class="lbl">Our contact</div><div class="v">${esc(p.buyerContact||'—')}${p.buyerEmail?`<br><span style="font-weight:400">${esc(p.buyerEmail)}</span>`:''}</div></div>
+      <div><div class="lbl">Required delivery</div><div class="v">${esc(p.requiredDate||'—')}</div></div>
+      <div><div class="lbl">Delivery terms</div><div class="v">${esc([p.incoterms, p.incotermsPlace].filter(Boolean).join(' ')||'—')}${p.incoterms?'<br><span style="font-weight:400">(Incoterms® 2020)</span>':''}</div></div>
+      <div><div class="lbl">Payment terms</div><div class="v">${esc(p.paymentTerms||'—')}</div></div>
+      <div><div class="lbl">Currency</div><div class="v">${esc(p.currency)}</div></div>
+    </div>
+    ${p.title?`<div style="margin-top:20px;font-weight:700;font-size:13px">${esc(p.title)}</div>`:''}
+    <table><thead><tr><th style="width:28px">#</th><th style="width:96px">Item</th><th>Description</th><th class="r">Qty</th><th>Unit</th><th class="r">Unit price</th><th class="r">Tax</th><th class="r">Amount</th></tr></thead><tbody>
+    ${lines.length?lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.item)}</td><td>${esc(l.desc)}</td><td class="r">${esc(String(n(l.qty)))}</td><td>${esc(l.unit)}</td><td class="r">${money(n(l.price),p.currency,false)}</td><td class="r">${esc(String(n(l.tax)))}%</td><td class="r">${money(n(l.qty)*n(l.price),p.currency,false)}</td></tr>`).join(''):`<tr><td colspan="8" style="color:#557270">No lines yet</td></tr>`}
+    </tbody></table>
+    <div class="tot"><span>Net</span><span class="r">${money(t.net,p.currency)}</span><span>${esc(e.taxLabel||'Tax')}</span><span class="r">${money(t.tax,p.currency)}</span><span class="g">Total</span><span class="g r">${money(t.total,p.currency)}</span></div>
+    ${p.notes?`<div class="notes"><div class="lbl">Notes</div>${esc(p.notes)}</div>`:''}
+    <div class="inv"><div class="lbl">Invoicing instructions</div>${e.invoiceInstructions ? esc(e.invoiceInstructions).split('{PO}').join(`<b>${esc(p.poNumber||'…')}</b>`).replace(/\n/g,'<br>') : `Invoices must quote PO number <b>${esc(p.poNumber||'…')}</b> and be addressed to ${esc(e.legalName||'the buyer')}.${e.invoiceEmail?` Send invoices to <b>${esc(e.invoiceEmail)}</b>.`:''}`} Invoices without a valid PO number may be returned unpaid.</div>
+    ${e.terms?`<div class="terms">${esc(e.terms)}</div>`:''}
+    <div class="sign"><div><div class="line">For ${esc(e.legalName||'the buyer')}</div></div><div><div class="line">Supplier acceptance, date and signature</div></div></div>
+    <div class="ft"><span>${esc([e.legalName, e.orgNo?`${e.orgNoLabel||'Org. no.'} ${e.orgNo}`:''].filter(Boolean).join(' · '))}</span><span>${esc(p.poNumber||'')}${p.rev?` rev ${p.rev}`:''}</span></div>
+  </div>`;
+}
+function refreshFormSide(){
+  if(S.tab!=='po' || !S.form) return;
+  const sc = $('#docScale'); if(sc) sc.innerHTML = poDocument(S.form);
+  const t = lineTotals(S.form.lines, S.form.currency);
+  const ft = $('#formTotals'); if(ft) ft.innerHTML = totalsHtml(t, S.form.currency, S.entities[S.form.entity]);
+  S.form.lines.forEach((l,i) => { const c = $(`[data-amt="${i}"]`); if(c) c.textContent = money(n(l.qty)*n(l.price), S.form.currency, false); });
+}
+
+/* ---------- Products (from Configurator) ---------- */
+function prodIndex(){
+  if(!S.catalog) return {};
+  if(!S.prodIdx){ S.prodIdx = {}; (S.catalog.items||[]).forEach(p => { S.prodIdx[String(p.no).toLowerCase()] = p; }); }
+  return S.prodIdx;
+}
+function prodDatalist(){
+  if(!S.catalog) return '';
+  return `<datalist id="prodlist">${(S.catalog.items||[]).map(p => `<option value="${esc(p.no)}" label="${esc(p.desc)} · ${esc(p.supplier||'—')} · ${esc(money(p.price, p.currency))}"></option>`).join('')}</datalist>`;
+}
+function fillFromProduct(i, val){
+  const pr = prodIndex()[String(val||'').trim().toLowerCase()];
+  const l = S.form.lines[i];
+  if(!pr || l._from === pr.no) return;
+  l._from = pr.no; l.item = pr.no; l.desc = pr.desc; if(pr.unit) l.unit = pr.unit;
+  let note = '';
+  if(pr.currency === S.form.currency){ l.price = String(pr.price); }
+  else note = `Register price is ${money(pr.price, pr.currency)}. The PO is in ${S.form.currency}, so enter the converted price.`;
+  const set = (k, v) => { const el = document.querySelector(`[data-l="${i}"][data-k="${k}"]`); if(el && document.activeElement !== el) el.value = v; };
+  set('desc', l.desc); set('unit', l.unit); set('price', l.price);
+  if(note) toast(note);
+}
+function viewProducts(){
+  const c = S.catalog;
+  let h = `<div class="pagehead"><h1 class="grow">Products</h1><button class="btn" id="exportProd" ${c?'':'disabled'}>Export CSV</button><button class="btn primary" id="importProd" ${S.dbState!=='ready'?'disabled':''}>Update from Xledger export</button><input type="file" id="importProdFile" accept=".xlsx,.xls,.csv" hidden>
+    <div class="sub">${c?(c.sourceLabel?`From the ${esc(c.sourceLabel)}: ${c.count} items, imported ${esc(fmtWhen(c.importedAt))}. Price = Xledger cost in NOK.${c.enrichedFrom?` HS code, origin, unit and price breaks added from ${esc(c.enrichedFrom.replace(/ \(.*\)$/,''))} where available.`:''} Read-only here. To refresh, export the product register from Xledger and use “Update from Xledger export”.`:`From the Configurator's Product Register: <b>v${esc(c.version)}</b> (${esc(c.versionDate)}), ${c.count} items, imported ${esc(fmtWhen(c.importedAt))}. Read-only here. Use “Update from Xledger export” to refresh.`):'Product register.'}</div></div>`;
+  if(!S.loaded.c) return h + loading();
+  if(!c) return h + `<div class="tablewrap"><div class="empty"><h2>No product register loaded</h2><p>Export the product register from Xledger as Excel and load it with “Update from Xledger export”.</p></div></div>`;
+  const items = c.items || [];
+  const groups = ['All', ...[...new Set(items.map(p=>p.group).filter(Boolean))].sort()];
+  const q = S.pq.trim().toLowerCase();
+  let rows = items.filter(p => S.pg==='All' || p.group===S.pg);
+  if(q) rows = rows.filter(p => [p.no,p.desc,p.supplier,p.model,p.group,p.hs].join(' ').toLowerCase().includes(q));
+  h += `<div class="toolbar"><label class="f" style="flex:0 1 220px"><span class="sr-only" hidden>Group</span><select id="pg" aria-label="Product group">${groups.map(g=>`<option ${g===S.pg?'selected':''}>${esc(g)}</option>`).join('')}</select></label>
+    <input class="search" id="pq" type="search" placeholder="Search product #, description, supplier, HS code" value="${esc(S.pq)}" aria-label="Search products"><span class="muted small">${rows.length} of ${items.length}</span></div>`;
+  if(!rows.length) return h + `<div class="tablewrap"><div class="empty"><p>No products match.</p></div></div>`;
+  h += `<div class="tablewrap"><table class="reg"><thead><tr><th>Product #</th><th>Description</th><th>Group</th><th>Supplier</th><th>Unit</th><th class="num">Price</th><th>HS code</th><th>Origin</th></tr></thead><tbody>`;
+  rows.forEach(p => {
+    const open = S.pOpen === p.no;
+    h += `<tr class="rowlink" tabindex="0" data-prod="${esc(p.no)}" aria-expanded="${open}"><td class="pono mono">${esc(p.no)}</td><td>${esc(p.desc)}${p.model?`<div class="muted small">${esc(p.model)}</div>`:''}</td>
+      <td>${esc(p.group)}</td><td>${esc(p.supplier||'—')}</td><td>${esc(p.unit||'')}</td>
+      <td class="num mono">${money(p.price, p.currency)}${p.priceList?'<div class="muted small">price list</div>':''}</td><td class="mono">${esc(p.hs)}</td><td>${esc(p.origin)}</td></tr>`;
+    if(open) h += `<tr><td colspan="8" style="background:var(--surface2);cursor:default">${prodDetail(p)}</td></tr>`;
+  });
+  return h + `</tbody></table></div>`;
+}
+function prodDetail(p){
+  let h = `<dl class="kv" style="margin-bottom:10px"><dt>Parent</dt><dd>${esc(p.parent||'—')}</dd>
+    <dt>Cost (register)</dt><dd class="mono">${p.cost!=null?money(p.cost,p.currency):'—'}</dd>
+    ${p.stockItem?`<dt>Stock price</dt><dd class="mono">${p.stockPrice!=null?money(p.stockPrice,p.currency):'—'} <span class="muted">(stock item)</span></dd>`:''}</dl>`;
+  if(p.tiers && p.tiers.length){
+    h += `<h3 style="margin:6px 0 6px">Current supplier prices</h3><div style="overflow-x:auto"><table class="reg" style="min-width:520px"><thead><tr><th>Supplier</th><th class="num">Qty from</th><th class="num">Qty to</th><th class="num">Unit price</th><th>Valid</th></tr></thead><tbody>
+      ${p.tiers.map(t=>`<tr style="cursor:default"><td>${esc(t.supplier)}</td><td class="num mono">${esc(t.from??0)}</td><td class="num mono">${t.to!=null&&t.to<1000000?esc(t.to):'—'}</td><td class="num mono">${money(t.price,t.currency)}</td><td class="mono small">${esc(t.validFrom||'')} → ${esc(t.validTo||'')}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  } else h += `<p class="muted small" style="margin:0">No supplier price breaks in the Configurator for this item.</p>`;
+  return h;
+}
+/* ---------- Backup and restore ---------- */
+async function downloadBackup(){
+  if(!db || !db.exportAll){ toast('Backup is not available.'); return; }
+  try{
+    const docs = await db.exportAll();
+    const out = {format:'alotta-purchasing-backup', version:1, exportedAt:nowIso(), exportedBy:S.meId, docs:docs.map(d=>({path:d.path, data:d.data}))};
+    await saveFile(`alotta-purchasing-backup-${today()}.json`, JSON.stringify(out, null, 1), `Backup saved (${docs.length} records)`);
+  }catch(e){ toast('Could not create the backup. Try again.'); }
+}
+async function restoreBackup(file){
+  let b;
+  try{ b = JSON.parse(await file.text()); }catch(e){ toast('That file is not a backup file.'); return; }
+  const docs = Array.isArray(b) ? b : (b && b.docs);
+  if(!Array.isArray(docs) || !docs.every(d => d && typeof d.path==='string' && d.data && typeof d.data==='object')){ toast('That file is not an Alotta Purchasing backup.'); return; }
+  const count = c => docs.filter(d => d.path.startsWith(c+'/')).length;
+  const ok = await ask({title:`Restore ${docs.length} records?`, body:`From ${esc(file.name)}${b.exportedAt?`, made ${esc(fmtWhen(b.exportedAt))}`:''}: ${count('pos')} POs, ${count('suppliers')} suppliers, ${count('entities')} companies, ${count('catalog')} product register.<br><br>Records with the same number or ID are replaced by the version in the file. Records that are not in the file are kept.`, confirm:'Restore', danger:true});
+  if(!ok) return;
+  try{ await db.restoreAll(docs); toast(`Restored ${docs.length} records`); }
+  catch(e){ toast('Restore failed: ' + (e.message||'try again')); }
+}
+
+/* ---------- Product register import (Xledger export) ---------- */
+let xlsxLib = null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve();
+  if(xlsxLib) return xlsxLib;
+  xlsxLib = new Promise((res, rej) => { const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload=res; s.onerror=()=>{xlsxLib=null; rej(new Error('Excel reader failed to load'));}; document.head.appendChild(s); });
+  return xlsxLib;
+}
+function parseProductRows(rows){
+  const hi = rows.findIndex(r => (r||[]).some(c => String(c??'').trim().toLowerCase()==='product #'));
+  if(hi<0) throw new Error('No “Product #” column found in the file.');
+  const head = rows[hi].map(c => String(c??'').trim().toLowerCase());
+  const col = (...names) => { for(const nm of names){ const i = head.indexOf(nm.toLowerCase()); if(i>=0) return i; } return -1; };
+  const C = {no:col('Product #'), desc:col('Description'), parent:col('Parent'), group:col('Product Group'), model:col('Model'), supplier:col('Vendor','Supplier'),
+    wh:col('Warehouse'), stock:col('In Stock'), cost:col('Cost'), sp:col('Stock Price'), sales:col('Sales Price'), tax:col('Tax Rule'),
+    price:col('Price'), cur:col('Currency'), pl:col('Price List'), hs:col('HS Code','Export Code','Customs Code'), coo:col('Country of Origin','COO','Origin')};
+  const v = (r,k) => C[k]>=0 ? r[C[k]] : null;
+  const num = x => { if(x==null||x==='') return null; const y = typeof x==='number' ? x : parseFloat(String(x).replace(/\s/g,'').replace(',','.')); return isFinite(y) ? Math.round(y*10000)/10000 : null; };
+  const truthy = x => x===true || /^(true|yes|ja|1|x)$/i.test(String(x??'').trim());
+  const old = prodIndex(); const items = []; const seen = new Set();
+  rows.slice(hi+1).forEach(r => {
+    const no = String(v(r,'no')??'').trim(); if(!no || seen.has(no.toLowerCase())) return; seen.add(no.toLowerCase());
+    const o = old[no.toLowerCase()] || {};
+    const cost = num(v(r,'cost')), sp = num(v(r,'sp')), sales = num(v(r,'sales'));
+    let price = num(v(r,'price')); let currency = String(v(r,'cur')||'').trim();
+    if(price==null){ price = cost || sp || 0; currency = 'NOK'; }
+    const hs = v(r,'hs'), coo = v(r,'coo');
+    const it = {no, desc:String(v(r,'desc')??'').trim(), parent:String(v(r,'parent')??''), group:String(v(r,'group')??''), model:String(v(r,'model')??'').trim(),
+      supplier:String(v(r,'supplier')??'').trim(), stockItem: truthy(v(r,'wh')) || truthy(v(r,'stock')), cost, stockPrice:sp, salesPrice:sales, price, currency: currency||'NOK',
+      priceList: truthy(v(r,'pl')), taxRule:String(v(r,'tax')??''), hs: hs!=null&&String(hs).trim()!=='' ? String(hs).trim() : (o.hs||''),
+      origin: coo!=null&&String(coo).trim()!=='' ? String(coo).trim() : (o.origin||''), unit:o.unit||''};
+    if(o.tiers) it.tiers = o.tiers;
+    items.push(it);
+  });
+  return items;
+}
+async function importProducts(file){
+  let items;
+  try{
+    await loadXlsx();
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    items = parseProductRows(XLSX.utils.sheet_to_json(ws, {header:1, defval:null, raw:true}));
+  }catch(e){ toast(e.message || 'Could not read the file.'); return; }
+  if(!items.length){ toast('No products found in the file.'); return; }
+  const old = prodIndex(); const nw = new Set(items.map(i=>i.no.toLowerCase()));
+  const added = items.filter(i => !old[i.no.toLowerCase()]).length;
+  const removed = Object.keys(old).filter(k => !nw.has(k)).length;
+  const changed = items.filter(i => { const o = old[i.no.toLowerCase()]; return o && (o.price!==i.price || o.currency!==i.currency); }).length;
+  const ok = await ask({title:`Update the product register?`, body:`${esc(file.name)}: <b>${items.length}</b> products. ${added} new, ${removed} no longer in the file (they are removed), ${changed} with a changed price.<br><br>HS code, origin, unit and price breaks are kept from the current register where the file has none.`, confirm:'Update register'});
+  if(!ok) return;
+  const doc = {source:file.name, sourceLabel:`Xledger product register export (${file.name})`, version:today(), versionDate:today(), importedAt:nowIso(), importedBy:S.meId, count:items.length,
+    enrichedFrom: S.catalog && S.catalog.enrichedFrom ? S.catalog.enrichedFrom : '', items};
+  try{ await db.doc('catalog/products').set(doc); toast(`Product register updated: ${items.length} products`); }
+  catch(e){ toast('Could not save the product register. Try again.'); }
+}
+
+function exportProducts(){
+  const rows=[['Product #','Description','Group','Model','Supplier','Unit','Price','Currency','Price list','Cost','HS code','Country of origin','Parent']];
+  (S.catalog.items||[]).forEach(p=>rows.push([p.no,p.desc,p.group,p.model,p.supplier,p.unit,p.price,p.currency,p.priceList?'Yes':'No',p.cost??'',p.hs,p.origin,p.parent]));
+  saveFile(`Product-register-v${S.catalog.version}.csv`, '﻿'+csv(rows), 'Register exported');
+}
+
+/* ---------- Suppliers ---------- */
+function viewSuppliers(){
+  const list = Object.values(S.suppliers).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  let h = `<div class="pagehead"><h1 class="grow">Suppliers</h1><button class="btn primary" id="newSup" ${S.dbState!=='ready'?'disabled':''}>Add supplier</button>
+    <div class="sub">One shared supplier list for both companies. The supplier details are copied onto a PO at the moment it is issued, so later edits here do not change issued POs.</div></div>`;
+  if(!S.loaded.s) return h + loading();
+  if(!list.length) return h + `<div class="tablewrap"><div class="empty"><h2>No suppliers yet</h2><p>Add the suppliers you order from. You can also add one directly from the PO form.</p><button class="btn primary" id="newSup2" ${S.dbState!=='ready'?'disabled':''}>Add supplier</button></div></div>`;
+  h += `<div class="tablewrap"><table class="reg"><thead><tr><th>Supplier</th><th>Tax ID</th><th>Country</th><th>Contact</th><th>Payment terms</th><th class="num">POs</th></tr></thead><tbody>`;
+  list.forEach(s => { const c = Object.values(S.pos).filter(p=>p.supplierId===s.id).length;
+    h += `<tr class="rowlink" tabindex="0" data-open-sup="${esc(s.id)}"><td><b>${esc(s.name)}</b></td><td class="mono">${esc(s.taxId||'')}</td><td>${esc(s.country||'')}</td><td>${esc(s.contact||'')}${s.email?`<div class="muted small">${esc(s.email)}</div>`:''}</td><td>${esc(s.paymentTerms||'')}</td><td class="num mono">${c}</td></tr>`; });
+  return h + `</tbody></table></div>`;
+}
+function viewSupplierForm(){
+  if(!S.form){ const s = S.sel ? S.suppliers[S.sel] : null; S.form = s ? {...s} : {id:null, name:'', taxId:'', country:'', address:'', contact:'', email:'', phone:'', paymentTerms:'', currency:'', bank:''}; S.form.dirty=false; S.editing=true; }
+  const f = S.form;
+  return `${S.returnTo==='po'?'<button class="back" id="backToPo">← Back to PO</button>':'<button class="back" data-tab="suppliers">← Suppliers</button>'}<div class="pagehead"><h1 class="grow">${f.id?esc(f.name):'New supplier'}</h1></div>
+  <div class="panel" id="supForm" style="max-width:820px"><div class="grid g2">
+    <label class="f req"><span>Legal name</span><input data-f="name" value="${esc(f.name)}"></label>
+    <label class="f"><span>Tax ID (RUT / org. no. / USCC)</span><input data-f="taxId" value="${esc(f.taxId)}"></label>
+    <label class="f"><span>Country</span><input data-f="country" value="${esc(f.country)}"></label>
+    <label class="f"><span>Default currency</span><select data-f="currency">${opt(['',...CURRENCIES], f.currency)}</select></label>
+    <label class="f spanall"><span>Address</span><textarea data-f="address" rows="3">${esc(f.address)}</textarea></label>
+    <label class="f"><span>Contact person</span><input data-f="contact" value="${esc(f.contact)}"></label>
+    <label class="f"><span>E-mail</span><input type="email" data-f="email" value="${esc(f.email)}"></label>
+    <label class="f"><span>Phone</span><input data-f="phone" value="${esc(f.phone)}"></label>
+    <label class="f"><span>Payment terms</span><input data-f="paymentTerms" value="${esc(f.paymentTerms)}" placeholder="e.g. 30 days net"></label>
+    <label class="f spanall"><span>Bank details (for accounting's check)</span><textarea data-f="bank" rows="2" placeholder="Bank, account / IBAN, SWIFT">${esc(f.bank)}</textarea></label>
+  </div><div class="actions" style="margin-top:14px"><button class="btn primary" id="saveSup" ${S.dbState!=='ready'?'disabled':''}>Save supplier</button></div></div>`;
+}
+
+/* ---------- Settings ---------- */
+function viewSettings(){
+  if(!S.loaded.e) return `<div class="pagehead"><h1>Settings</h1></div>` + loading();
+  const ents = entList();
+  let h = `<div class="pagehead"><h1 class="grow">Settings</h1><div class="sub">Company details printed on the PO and the number series. Changes apply to new POs; issued POs keep what was printed.</div></div>`;
+  const acct = window.APP_ACCOUNT;
+  h += `<div class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:12px"><h2>Account and backup</h2></div>
+    <div class="acct" style="margin-bottom:14px"><span>Signed in as <b>${esc(acct?acct.name:'')}</b> <span class="muted">(${esc(acct?acct.email:'')})</span></span><button class="btn sm" id="signOut">Sign out</button></div>
+    <p class="muted small" style="margin:0 0 10px">People with access: ${esc(acct?acct.members.map(m=>m.name).join(', '):'')}. To add or remove someone, change the <i>members</i> table and the users list in Supabase (see the setup guide).</p>
+    <div class="actions"><button class="btn" id="backupBtn">Download backup</button><button class="btn" id="restoreBtn">Restore from backup…</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+    <p class="muted small" style="margin:10px 0 0">A full backup is also saved automatically every night to the private GitHub repository <i>alotta-purchasing-backup</i>.</p></div>`;
+  if(!ents.length) h += `<div class="panel"><p style="margin:0">No companies are set up yet.</p></div>`;
+  ents.forEach(e => {
+    const yy = String(new Date().getFullYear()).slice(-2);
+    h += `<div class="panel" data-ent-form="${esc(e.code)}"><div class="toolbar" style="justify-content:space-between;margin-bottom:12px"><h2>${esc(e.legalName||e.code)}</h2><span class="muted small">Next PO number <b class="mono">${esc(nextPreview(e.code))}</b></span></div>
+    <div class="grid g4">
+      <label class="f span2"><span>Legal name</span><input data-s="legalName" value="${esc(e.legalName)}"></label>
+      <label class="f"><span>Short name</span><input data-s="short" value="${esc(e.short)}"></label>
+      <label class="f"><span>Country</span><input data-s="country" value="${esc(e.country)}"></label>
+      <label class="f"><span>ID label</span><input data-s="orgNoLabel" value="${esc(e.orgNoLabel)}" placeholder="RUT / Org. no."></label>
+      <label class="f"><span>ID number</span><input data-s="orgNo" value="${esc(e.orgNo)}"></label>
+      <label class="f span2"><span>Invoice e-mail (printed on PO)</span><input type="email" data-s="invoiceEmail" value="${esc(e.invoiceEmail)}"></label>
+      <label class="f span2"><span>Address</span><textarea data-s="address" rows="3">${esc(e.address)}</textarea></label>
+      <label class="f span2"><span>Default delivery address</span><textarea data-s="deliveryAddress" rows="3">${esc(e.deliveryAddress)}</textarea></label>
+      <label class="f"><span>Default currency</span><select data-s="currency">${opt(CURRENCIES, e.currency)}</select></label>
+      <label class="f"><span>Tax label</span><input data-s="taxLabel" value="${esc(e.taxLabel)}"></label>
+      <label class="f"><span>Default tax %</span><input data-s="taxRate" inputmode="decimal" value="${esc(e.taxRate)}"></label>
+      <label class="f"><span>Default payment terms</span><input data-s="paymentTerms" value="${esc(e.paymentTerms)}"></label>
+      <label class="f"><span>PO prefix</span><input data-s="prefix" value="${esc(e.prefix)}"></label>
+      <label class="f"><span>Last used sequence no.</span><input data-s="lastSeq" inputmode="numeric" value="${esc(e.lastSeq)}"></label>
+      <label class="f"><span>Digits</span><input data-s="pad" inputmode="numeric" value="${esc(e.pad||4)}"></label>
+      <label class="f"><span>Restart sequence each year</span><select data-s="yearlyReset"><option value="no" ${!e.yearlyReset?'selected':''}>No, continue the series</option><option value="yes" ${e.yearlyReset?'selected':''}>Yes, start at 1 each January</option></select></label>
+      <label class="f spanall"><span>Invoicing instructions printed on the PO (write {PO} where the PO number goes)</span><textarea data-s="invoiceInstructions" rows="3">${esc(e.invoiceInstructions)}</textarea></label>
+      <label class="f spanall"><span>Terms printed on the PO</span><textarea data-s="terms" rows="4">${esc(e.terms)}</textarea></label>
+    </div><div class="actions" style="margin-top:14px"><button class="btn primary" data-saveent="${esc(e.code)}" ${S.dbState!=='ready'?'disabled':''}>Save ${esc(e.short||e.code)}</button></div></div>`;
+  });
+  return h;
+}
+
+/* ---------------- after render: wire events ---------------- */
+function fitDoc(){ const sc=$('#docScale'); if(!sc) return; const w=sc.parentElement.clientWidth-32; sc.style.zoom = String(Math.max(0.35, Math.min(1, w/794))); }
+window.addEventListener('resize', fitDoc);
+function afterRender(){
+  fitDoc();
+  const on = (sel, ev, fn) => { const el = $(sel); if(el) el.addEventListener(ev, fn); };
+  on('#newPo','click', () => go('po', null)); on('#newPo2','click', () => go('po', null));
+  on('#newSup','click', () => { S.returnTo=null; go('supplier', null); }); on('#newSup2','click', () => { S.returnTo=null; go('supplier', null); });
+  on('#q','input', e => { S.q = e.target.value; const pos=e.target.selectionStart; renderMain(); const q=$('#q'); q.focus(); q.setSelectionRange(pos,pos); });
+  on('#iq','input', e => { S.iq = e.target.value; const pos=e.target.selectionStart; renderMain(); const q=$('#iq'); q.focus(); q.setSelectionRange(pos,pos); });
+  $$('[data-pf]').forEach(b => b.onclick = () => { S.poFilter=b.dataset.pf; renderMain(); });
+  $$('[data-if]').forEach(b => b.onclick = () => { S.invFilter=b.dataset.if; renderMain(); });
+  $$('[data-open-po]').forEach(r => { const f = e => { e.preventDefault(); go('po', r.dataset.openPo); }; r.onclick=f; r.onkeydown = e => { if(e.key==='Enter') f(e); }; });
+  $$('[data-open-sup]').forEach(r => { const f = () => { S.returnTo=null; go('supplier', r.dataset.openSup); }; r.onclick=f; r.onkeydown = e => { if(e.key==='Enter') f(); }; });
+  on('#exportPos','click', exportPos); on('#exportProd','click', exportProducts);
+  on('#importProd','click', () => $('#importProdFile').click());
+  on('#importProdFile','change', e => { const f = e.target.files[0]; e.target.value=''; if(f) importProducts(f); });
+  on('#signOut','click', () => window.APP_ACCOUNT && window.APP_ACCOUNT.signOut());
+  on('#backupBtn','click', downloadBackup);
+  on('#restoreBtn','click', () => $('#restoreFile').click());
+  on('#restoreFile','change', e => { const f = e.target.files[0]; e.target.value=''; if(f) restoreBackup(f); });
+  on('#pq','input', e => { S.pq = e.target.value; const pos=e.target.selectionStart; renderMain(); const q=$('#pq'); q.focus(); q.setSelectionRange(pos,pos); });
+  on('#pg','change', e => { S.pg = e.target.value; renderMain(); });
+  $$('[data-prod]').forEach(r => { const f = () => { S.pOpen = S.pOpen===r.dataset.prod ? null : r.dataset.prod; renderMain(); }; r.onclick=f; r.onkeydown = e => { if(e.key==='Enter') f(); }; });
+  on('#pdfBtn','click', downloadPdf);
+  // PO form
+  const pf = $('#poForm');
+  if(pf){
+    on('#addLine','click', () => { const e=S.entities[S.form.entity]||{}; S.form.lines.push({item:'',desc:'',qty:1,unit:'pcs',price:0,tax:e.taxRate??0}); S.form.dirty=true; renderMain(); });
+    $$('[data-rmline]').forEach(b => b.onclick = () => { S.form.lines.splice(+b.dataset.rmline,1); S.form.dirty=true; renderMain(); });
+    on('#savePo','click', savePoDraft); on('#issuePo','click', issuePo);
+  }
+  on('#cancelPo','click', cancelPo); on('#revisePo','click', revisePo); on('#closePo','click', () => setPoStatus('Closed','Closed')); on('#reopenPo','click', () => setPoStatus('Issued','Reopened'));
+  on('#delSel','change', e => setDelivery(e.target.value));
+  on('#invRecChk','change', e => setInvoiceReceived(e.target.checked));
+  on('#invNoIn','change', e => setInvoiceNo(e.target.value));
+  on('#backToPo','click', e => { e.stopPropagation(); S.editing=false; const pf=S.poFormStash; S.form=null; S.tab='po'; S.sel=pf?.sel||null; if(pf){ S.form=pf.form; S.editing=true; } S.poFormStash=null; S.returnTo=null; render(); });
+  // supplier form
+  if($('#supForm')){
+    $('#supForm').addEventListener('input', e => { const k=e.target.dataset.f; if(k){ S.form[k]=e.target.value; S.form.dirty=true; }});
+    on('#saveSup','click', saveSupplier);
+  }
+  // settings
+  $$('[data-saveent]').forEach(b => b.onclick = () => saveEntity(b.dataset.saveent));
+
+}
+
+/* ---------------- PO actions ---------------- */
+function poInput(e){
+  if(!S.form || S.tab!=='po') return;
+  const t = e.target;
+  if(t.dataset.f){
+    if(t.dataset.f==='supplierId' && t.value==='__new'){ S.poFormStash = {form:S.form, sel:S.sel}; S.editing=false; S.form=null; S.returnTo='po'; S.tab='supplier'; S.sel=null; render(); return; }
+    const old = S.form[t.dataset.f];
+    S.form[t.dataset.f] = t.value; S.form.dirty = true;
+    if(t.dataset.f==='entity' && old!==t.value){ const ne=S.entities[t.value]||{}; S.form.currency = ne.currency||S.form.currency; S.form.lines.forEach(l=>l.tax=ne.taxRate??l.tax); if(ne.deliveryAddress && !S.form.deliveryAddress) S.form.deliveryAddress=ne.deliveryAddress; renderMain(); return; }
+    if(t.dataset.f==='supplierId' && e.type==='change'){ const s=S.suppliers[t.value]; if(s){ if(s.currency) S.form.currency=s.currency; if(s.paymentTerms) S.form.paymentTerms=s.paymentTerms; } renderMain(); return; }
+    if(t.dataset.f==='currency' && e.type==='change'){ renderMain(); return; }
+  } else if(t.dataset.l!==undefined){
+    S.form.lines[+t.dataset.l][t.dataset.k] = t.value; S.form.dirty = true;
+    if(t.dataset.k==='item') fillFromProduct(+t.dataset.l, t.value);
+  } else return;
+  refreshFormSide();
+}
+function validatePo(f, forIssue){
+  const errs=[];
+  if(!f.entity) errs.push('Choose a company.');
+  if(forIssue){
+    if(!f.supplierId || !S.suppliers[f.supplierId]) errs.push('Choose a supplier.');
+    if(!f.poDate) errs.push('Set the PO date.');
+    const lines = f.lines.filter(l => l.desc || l.item);
+    if(!lines.length) errs.push('Add at least one line with a description.');
+    if(f.lines.some(l => (l.desc||l.item) && n(l.qty)<=0)) errs.push('Every line needs a quantity above zero.');
+    if(lineTotals(f.lines, f.currency).net<=0) errs.push('The PO total must be above zero.');
+  }
+  return errs;
+}
+function cleanPo(f){
+  const o = JSON.parse(JSON.stringify(f)); delete o.dirty;
+  o.lines = o.lines.filter(l => l.desc || l.item || n(l.price)).map(l => ({item:l.item||'', desc:l.desc||'', qty:n(l.qty), unit:l.unit||'', price:n(l.price), tax:n(l.tax)}));
+  const t = lineTotals(o.lines, o.currency); o.net=t.net; o.taxAmount=t.tax; o.total=t.total;
+  return o;
+}
+async function allocatePoNumber(code){
+  if(db.allocatePoNumber) return db.allocatePoNumber(code);
+  const lock = db.doc('locks/po-'+code);
+  for(let a=0; a<8; a++){
+    const r = await lock.acquire({holder: S.meId || tabId, ttlMs: 10000});
+    if(!r.acquired){ await sleep(600 + Math.random()*900); continue; }
+    const snap = await db.doc('entities/'+code).get();
+    if(!snap.exists) throw new Error('Company settings not found.');
+    const e = {...snap.data(), code};
+    const yy = String(new Date().getFullYear()).slice(-2);
+    let seq = (e.yearlyReset && e.lastYear && e.lastYear!==yy) ? 1 : (Number(e.lastSeq)||0)+1;
+    let num;
+    for(let k=0;k<50;k++){ num = poNumber(e, yy, seq); const ex = await db.doc('pos/'+num).get(); if(!ex.exists) break; seq++; }
+    return {num, seq, yy};
+  }
+  throw new Error('Another PO is being numbered right now. Try again in a moment.');
+}
+async function savePoDraft(){
+  const f = S.form; const errs = validatePo(f,false);
+  if(errs.length){ toast(errs[0]); return; }
+  const btn = $('#savePo'); btn.disabled = true;
+  try{
+    const o = cleanPo(f);
+    if(!o.poNumber){
+      const {num, seq, yy} = await allocatePoNumber(o.entity);
+      o.poNumber = num; o.createdAt = nowIso(); o.createdBy = S.meId; o.history = [histEntry('Created as draft')];
+      await db.doc('pos/'+num).set(o);
+      await db.doc('entities/'+o.entity).update({lastSeq: seq, lastYear: yy});
+      S.form=null; S.editing=false; S.sel=num; toast(`Saved. ${num} is reserved.`); render();
+    } else {
+      o.updatedAt = nowIso(); o.updatedBy = S.meId;
+      await db.doc('pos/'+o.poNumber).set(o);
+      S.form.dirty=false; toast('Draft saved');
+    }
+  }catch(err){ toast(err.message || 'Could not save. Check your connection and try again.'); }
+  finally{ const b=$('#savePo'); if(b) b.disabled=false; }
+}
+async function issuePo(){
+  const f = S.form; const errs = validatePo(f,true);
+  if(errs.length){ toast(errs[0]); return; }
+  const t = lineTotals(f.lines, f.currency);
+  const ok = await ask({title:`Issue ${f.poNumber}?`, body:`The PO is locked for ${esc(S.suppliers[f.supplierId]?.name||'')} at ${esc(money(t.net,f.currency))} net. Later changes need a revision.`, confirm:'Issue PO'});
+  if(!ok) return;
+  const o = cleanPo(f); const s = S.suppliers[o.supplierId];
+  o.supplier = {name:s.name||'', taxId:s.taxId||'', address:s.address||'', contact:s.contact||'', email:s.email||'', country:s.country||''};
+  o.status='Issued'; o.issuedAt=nowIso(); o.issuedBy=S.meId; o.delivery=o.delivery||'Not delivered';
+  o.history = [...(o.history||[]), histEntry(o.rev?`Issued revision ${o.rev}`:'Issued')];
+  try{ await db.doc('pos/'+o.poNumber).set(o); S.form=null; S.editing=false; toast(`${o.poNumber} issued`); render(); }
+  catch(err){ toast('Could not issue the PO. Try again.'); }
+}
+async function cancelPo(){
+  const p = S.form || S.pos[S.sel];
+  if(p.invoiceReceived){ toast('An invoice is received on this PO. Close the PO instead of cancelling it.'); return; }
+  const note = await ask({title:`Cancel ${p.poNumber}?`, body:'The number stays in the register as cancelled and is not reused.', confirm:'Cancel PO', danger:true, input:'Reason', required:true});
+  if(!note) return;
+  const cur = S.pos[p.poNumber];
+  try{ await db.doc('pos/'+p.poNumber).update({status:'Cancelled', history:[...(cur.history||[]), histEntry('Cancelled', note)]}); S.form=null; S.editing=false; render(); toast('PO cancelled'); }
+  catch(e){ toast('Could not cancel the PO. Try again.'); }
+}
+async function revisePo(){
+  const p = S.pos[S.sel];
+  const note = await ask({title:`Revise ${p.poNumber}?`, body:`The PO goes back to draft as revision ${(p.rev||0)+1}. Issue it again to send the updated document.`, confirm:'Start revision', input:'What changes and why', required:true});
+  if(!note) return;
+  try{ await db.doc('pos/'+p.poNumber).update({status:'Draft', rev:(p.rev||0)+1, history:[...(p.history||[]), histEntry(`Revision ${(p.rev||0)+1} started`, note)]}); S.form=null; render(); }
+  catch(e){ toast('Could not start the revision. Try again.'); }
+}
+async function setPoStatus(st, action){
+  const p = S.pos[S.sel];
+  try{ await db.doc('pos/'+p.poNumber).update({status:st, history:[...(p.history||[]), histEntry(action)]}); toast(`PO ${action.toLowerCase()}`); }
+  catch(e){ toast('Could not update the PO. Try again.'); }
+}
+async function setDelivery(v){
+  const p = S.pos[S.sel];
+  try{ await db.doc('pos/'+p.poNumber).update({delivery:v, history:[...(p.history||[]), histEntry('Delivery status: '+v)]}); }
+  catch(e){ toast('Could not update delivery status.'); }
+}
+
+/* ---------------- Invoice received (simple) ---------------- */
+function invCell(p){
+  if(p.invoiceReceived) return `<span class="pill p-ok">Received ${esc(fmtDate(p.invoiceReceivedAt))}</span>${p.invoiceNo?`<div class="muted small mono">${esc(p.invoiceNo)}</div>`:''}`;
+  if(p.status==='Issued'||p.status==='Closed') return `<span class="pill">Awaiting</span>`;
+  return '<span class="muted">—</span>';
+}
+let poQueue = Promise.resolve();
+const queued = fn => (poQueue = poQueue.then(fn, fn));
+function setInvoiceNo(v){ const sel=S.sel; return queued(() => doSetInvoiceNo(sel, v)); }
+function setInvoiceReceived(on){ const sel=S.sel; const no=String(($('#invNoIn')||{}).value||'').trim(); return queued(() => doSetInvoiceReceived(sel, on, no)); }
+async function doSetInvoiceNo(sel, v){
+  const p = S.pos[sel]; if(!p) return; v = String(v||'').trim();
+  if(v === (p.invoiceNo||'')) return;
+  try{ await db.doc('pos/'+p.poNumber).update({invoiceNo:v, history:[...(p.history||[]), histEntry(v?`Invoice no. set: ${v}`:'Invoice no. cleared')]}); toast('Invoice no. saved'); }
+  catch(e){ toast('Could not save the invoice number. Try again.'); }
+}
+async function doSetInvoiceReceived(sel, on, typed){
+  const p = S.pos[sel]; if(!p) return;
+  const no = typed || p.invoiceNo || '';
+  const patch = on
+    ? {invoiceReceived:true, invoiceReceivedAt:nowIso(), invoiceReceivedBy:S.meId, invoiceNo:no, history:[...(p.history||[]), histEntry('Invoice received', no?`Invoice no. ${no}`:'')]}
+    : {invoiceReceived:false, invoiceReceivedAt:'', invoiceReceivedBy:null, history:[...(p.history||[]), histEntry('Invoice received unticked')]};
+  try{ await db.doc('pos/'+p.poNumber).update(patch); toast(on?'Marked as invoice received':'Invoice received removed'); }
+  catch(e){ toast('Could not update the PO. Try again.'); renderMain(); }
+}
+
+/* ---------------- Supplier & settings actions ---------------- */
+async function saveSupplier(){
+  const f = S.form; if(!String(f.name).trim()){ toast('Enter the supplier’s legal name.'); return; }
+  const o = {...f}; delete o.dirty;
+  const ref = o.id ? db.doc('suppliers/'+o.id) : db.collection('suppliers').doc();
+  o.id = ref.id; o.name = o.name.trim(); o.updatedAt = nowIso();
+  try{
+    await ref.set(o); toast('Supplier saved');
+    if(S.returnTo==='po' && S.poFormStash){ const st=S.poFormStash; S.poFormStash=null; S.returnTo=null; S.suppliers[o.id]=o; st.form.supplierId=o.id; if(o.currency) st.form.currency=o.currency; if(o.paymentTerms) st.form.paymentTerms=o.paymentTerms; st.form.dirty=true; S.tab='po'; S.sel=st.sel; S.form=st.form; S.editing=true; render(); return; }
+    S.form=null; S.editing=false; S.tab='suppliers'; S.sel=null; render();
+  }catch(e){ toast('Could not save the supplier. Try again.'); }
+}
+async function updateEntity(code, patch){
+  try{ await db.doc('entities/'+code).update(patch); }catch(e){ toast('Could not save settings. Try again.'); }
+}
+async function saveEntity(code){
+  const box = $(`[data-ent-form="${code}"]`); const patch = {};
+  $$('[data-s]', box).forEach(el => { patch[el.dataset.s] = el.value; });
+  patch.lastSeq = parseInt(patch.lastSeq,10)||0; patch.pad = parseInt(patch.pad,10)||4; patch.taxRate = n(patch.taxRate); patch.yearlyReset = patch.yearlyReset==='yes';
+  patch.prefix = String(patch.prefix||code).trim().toUpperCase().replace(/[^A-Z0-9]/g,'') || code;
+  const cur = S.entities[code];
+  if(patch.lastSeq !== Number(cur.lastSeq)){
+    const ok = await ask({title:'Change the number series?', body:`The next PO number becomes <b>${esc(poNumber({...cur,...patch}, String(new Date().getFullYear()).slice(-2), patch.lastSeq+1))}</b>. Existing numbers are never reused.`, confirm:'Change series'});
+    if(!ok) return;
+  }
+  await updateEntity(code, patch); toast('Settings saved');
+}
+
+/* ---------------- exports ---------------- */
+function csv(rows){ return rows.map(r => r.map(v => { const s=String(v??''); return /[";\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }).join(';')).join('\r\n'); }
+async function saveFile(filename, data, okMsg){
+  if(!downloads){ toast('Downloads are not available in this view.'); return; }
+  try{ await downloads.save({filename, data}); toast(okMsg||'Saved'); }
+  catch(e){ if(e && e.code!=='declined') toast('Could not save the file.'); }
+}
+function exportPos(){
+  const rows=[['PO number','Rev','Company','PO date','Supplier','Supplier tax ID','Project','Description','Currency','Net','Tax','Total','Delivery','Status','Issued','Invoice received','Invoice received date','Invoice no.']];
+  Object.values(S.pos).filter(inEnt).sort((a,b)=>a.poNumber.localeCompare(b.poNumber)).forEach(p => { const t=lineTotals(p.lines,p.currency); const s=p.supplier||S.suppliers[p.supplierId]||{};
+    rows.push([p.poNumber,p.rev||0,p.entity,p.poDate,s.name||'',s.taxId||'',p.project,p.title,p.currency,t.net,t.tax,t.total,p.delivery||'',p.status,fmtDate(p.issuedAt),p.invoiceReceived?'Yes':'No',fmtDate(p.invoiceReceivedAt),p.invoiceNo||'']); });
+  saveFile(`PO-register-${S.ent}-${today()}.csv`, '﻿'+csv(rows), 'Register exported');
+}
+let pdfLib = null;
+function loadPdfLib(){
+  if(window.html2pdf) return Promise.resolve();
+  if(pdfLib) return pdfLib;
+  pdfLib = new Promise((res, rej) => { const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; s.onload=res; s.onerror=()=>{pdfLib=null; rej(new Error('PDF library failed to load'));}; document.head.appendChild(s); });
+  return pdfLib;
+}
+async function downloadPdf(){
+  const el = $('#podoc'); if(!el) return;
+  const p = S.form || S.pos[S.sel];
+  const btn = $('#pdfBtn'); btn.disabled = true; btn.textContent = 'Preparing PDF…';
+  try{
+    await loadPdfLib(); await document.fonts.ready;
+    const blob = await window.html2pdf().set({margin:0, filename:'po.pdf', image:{type:'jpeg',quality:0.96}, html2canvas:{scale:2, backgroundColor:'#ffffff', useCORS:true}, jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.inv','.sign','.terms']}}).from(el).outputPdf('blob');
+    await saveFile(`${p.poNumber}${p.rev?`-rev${p.rev}`:''}${p.status==='Draft'?'-DRAFT':''}.pdf`, blob, 'PDF saved');
+  }catch(e){ toast('Could not create the PDF. Try again.'); }
+  finally{ const b=$('#pdfBtn'); if(b){ b.disabled=false; b.textContent='Download PDF'; } }
+}
+
+/* ---------------- boot ---------------- */
+async function boot(){
+  const M = $('#main');
+  ['input','change'].forEach(ev => { M.addEventListener(ev, poInput); });
+  render();
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(()=>null) : Promise.resolve(null);
+  [db, user, assets, downloads] = await Promise.all([use('db'), use('user'), use('assets'), use('downloads')]);
+  if(user){ S.me = await user.me(); S.meId = S.me.id; S.owner = S.me.isOwner; if(S.meId) S.names[S.meId] = S.me; }
+  if(!db){ S.dbState='none'; Object.keys(S.loaded).forEach(k=>S.loaded[k]=true); render(); return; }
+  S.dbState='ready';
+  const sub = (col, key, target, idField) => db.collection(col).onSnapshot(snap => {
+    const o={}; snap.docs.forEach(d => { o[d.id] = {...d.data(), [idField]: d.id}; });
+    S[target]=o; S.loaded[key]=true; softRender();
+  }, err => { S.loaded[key]=true; if(err.code==='revoked'){ S.dbState='none'; } softRender(); });
+  db.doc('catalog/products').onSnapshot(d => { S.catalog = d.exists ? d.data() : null; S.prodIdx = null; S.loaded.c = true; softRender(); }, () => { S.loaded.c = true; softRender(); });
+  sub('entities','e','entities','code'); sub('suppliers','s','suppliers','id'); sub('pos','p','pos','poNumber');
+}
+$('#authLogo') && ($('#authLogo').innerHTML = logo('#003033'));
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+(window.APP_READY || Promise.resolve()).then(boot);
+})();
+</script>
+
+</body></html>
