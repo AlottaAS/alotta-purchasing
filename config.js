@@ -4,6 +4,6 @@
    members list read or change anything. Never paste the "secret" or
    "service_role" key here. */
 window.APP_CONFIG = {
-  supabaseUrl: 'https://YOUR-PROJECT-ID.supabase.co',
-  supabaseKey: 'PASTE-YOUR-PUBLISHABLE-KEY-HERE'
+  supabaseUrl: 'https://ugzikcfbduxzetnjqxxn.supabase.co/',
+  supabaseKey: 'sb_publishable_jHEJ7Yq-es2OwrDH339vrQ_PLn2Gr8g'
 };
